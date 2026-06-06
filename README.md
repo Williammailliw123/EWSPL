@@ -28,22 +28,17 @@ The following bash script runs through the process of computing marker families 
 Note that if an alternative graph is used different from an assembly graph in dot format (produced by an assembly tool), the pipeline can easily be adapted by skipping steps in the bash script and providing alternative parsing.
 
 
-## Reconstructing Yersinia pestis ancestral genomes [1]
+## Reconstructing Yersinia pestis ancestral genomes 
 
-The experiment presented in [1] can be run following the steps below. 
+The experiment presented can be run following the steps below. 
 
 1) Run EWSPL with contig assembly graph
 
 We provide all required input files to run EWSPL in this repository in the experiments folder.
 
 ```
-./run_program.sh -tree ./experiments/input/pestis_tree.txt -contigs ./experiments/input/unitigsGreater500.fa -fasta ./experiments/input/extant_genomes.fa -dot ./experiments/input/pestis_k21.dot -weight 0.05
+./run_program.sh -contigs ./experiments/BCEN/target.fa -fasta ./experiments/BCEN/combined_extant_genome.fa -answer ./experiments/BCEN/answerToAll -weight 0.00001
 ```
-
-2) Run EWSPL with marker assembly graph
-
-To infer the marker assembly graph, [AGapEs](https://github.com/nluhmann/AGapEs) can be used to analyse the gap coverage for all potentially adjacent marker pairs. Following the instructions for this tool, 
-a coordinates file for all filled gaps will be produced, which can be parsed to use with EWSPL.
 
 
 ## Contact
